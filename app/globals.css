@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 26 26 46;
+    --primary-light: 22 33 62;
+    --primary-dark: 15 15 30;
+    --accent-gold: 212 175 55;
+    --accent-purple: 118 75 162;
+    --accent-blue: 102 126 234;
+    --secondary: 45 45 68;
+    --secondary-light: 58 58 84;
+  }
+
+  * {
+    @apply border-gray-800;
+  }
+
+  body {
+    @apply bg-primary text-gray-100 font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-luxury text-white font-semibold rounded-lg hover:opacity-90 transition-opacity duration-200;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 border-2 border-accent-gold text-accent-gold font-semibold rounded-lg hover:bg-accent-gold hover:text-primary transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-secondary rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-accent-gold to-accent-purple bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-gold to-accent-purple bg-clip-text text-transparent;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
